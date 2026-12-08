@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-ZA" data-shift="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridgewater Logistics CRM demo</title>
+<meta name="description" content="Demo CRM for Bridgewater Logistics. All customers, deals, drivers and figures are sample data.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#edf4f8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/styles.css">
+<script>try { var s = localStorage.getItem('bwl-shift'); if (s === 'night' || s === 'day') document.documentElement.dataset.shift = s; } catch (e) {}</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><img src="assets/truck.jpg" alt="" width="1440" height="660"><div class="night"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<aside class="rail" aria-label="Tools">
+  <button data-act="search" aria-label="Search"><i data-lucide="search" width="17" height="17"></i><span class="tip">Search<kbd>Ctrl K</kbd></span></button>
+  <button data-act="new-lead" aria-label="New enquiry"><i data-lucide="inbox" width="17" height="17"></i><span class="tip">New enquiry</span></button>
+  <button data-act="log-call" aria-label="Log a call"><i data-lucide="phone" width="17" height="17"></i><span class="tip">Log a call</span></button>
+  <button data-act="quote" aria-label="New quote"><i data-lucide="file-text" width="17" height="17"></i><span class="tip">New quote</span></button>
+  <button data-act="visit" aria-label="Book a site visit"><i data-lucide="calendar-plus" width="17" height="17"></i><span class="tip">Book a site visit</span></button>
+  <button data-act="dispatch" aria-label="Dispatch a load"><i data-lucide="truck" width="17" height="17"></i><span class="tip">Dispatch a load</span></button>
+  <button data-act="whatsapp" aria-label="WhatsApp a customer"><i data-lucide="message-circle" width="17" height="17"></i><span class="tip">WhatsApp a customer</span></button>
+  <button data-act="new-campaign" aria-label="New campaign"><i data-lucide="megaphone" width="17" height="17"></i><span class="tip">New campaign</span></button>
+  <button data-act="export" aria-label="Export pipeline"><i data-lucide="download" width="17" height="17"></i><span class="tip">Export pipeline</span></button>
+  <span class="sep"></span>
+  <button data-act="reset" aria-label="Reset demo data"><i data-lucide="rotate-ccw" width="17" height="17"></i><span class="tip">Reset demo data</span></button>
+  <button data-act="shift" aria-label="Switch day or night"><i data-lucide="moon" width="17" height="17"></i><span class="tip">Night mode</span></button>
+</aside>
+
+<div class="shell">
+  <header class="topbar" id="topbar">
+    <div class="brand"><a href="#/overview" aria-label="Bridgewater Logistics, overview"><img src="assets/logo.png" alt="Bridgewater Logistics" height="46"></a><span class="demo-chip">Demo data</span></div>
+    <nav class="pillnav" aria-label="Main">
+      <span class="ind"></span>
+      <a href="#/overview" data-nav="overview">Overview</a>
+      <a href="#/sales" data-nav="sales">Sales</a>
+      <a href="#/pipeline" data-nav="pipeline">Pipeline</a>
+      <a href="#/customers" data-nav="customers">Customers</a>
+      <a href="#/marketing" data-nav="marketing">Marketing</a>
+      <a href="#/fleet" data-nav="fleet">Fleet</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="bell" data-act="alerts" aria-label="Notifications" aria-expanded="false"><i data-lucide="bell" width="17" height="17"></i><span class="dot" hidden></span></button>
+      <button class="who-btn" id="who" data-act="persona" aria-label="Switch view" aria-haspopup="menu" aria-expanded="false"></button>
+    </div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<nav class="dock" aria-label="Main">
+  <a href="#/overview" data-nav="overview"><i data-lucide="layout-dashboard" width="19" height="19"></i>Overview</a>
+  <a href="#/sales" data-nav="sales"><i data-lucide="briefcase" width="19" height="19"></i>Sales</a>
+  <a href="#/pipeline" data-nav="pipeline"><i data-lucide="kanban" width="19" height="19"></i>Pipeline</a>
+  <a href="#/fleet" data-nav="fleet"><i data-lucide="map" width="19" height="19"></i>Fleet</a>
+  <button data-act="more" aria-label="More" aria-expanded="false"><i data-lucide="ellipsis" width="19" height="19"></i>More</button>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="layer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/views/overview.js"></script>
+<script src="js/views/sales.js"></script>
+<script src="js/views/pipeline.js"></script>
+<script src="js/views/customers.js"></script>
+<script src="js/views/marketing.js"></script>
+<script src="js/views/fleet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
